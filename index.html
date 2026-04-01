@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keyword" content="BooKING, booking, Books, Novels, Novel Books, booKING, books">
+    <meta name="description" content="Looking for novel books? Come and visit our webbsite to experience full novel surprises!">
+    <link rel="icon" href="Assets/logo.png">
+    <title>Welcome | BooKING</title>
+    <link rel="stylesheet" href="bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="welcome.css">
+    <link rel="stylesheet" href="preloader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+    <div id="preloader">
+        <div data-us-project="Gx5ayOvlyRBC9F6s9YBr"></div>
+        <div id="preloader-message">
+            <h1>Welcome to BooKING</h1>
+            <p>Discover your next favorite book</p>
+        </div>
+    </div>
+
+    <div class="container main-content fade-in">
+        <div class="left-panel">
+            <div class="logo">
+                <div class="logo-image">
+                    <img src="Assets/last.png" alt="BooKING Logo">
+                </div>
+            </div>
+           <div class="welcome-text">
+            <div class="typing-container">
+                <h1>Welcome to <span id="name">BooKING</span></h1>
+                <h4 class="sub">
+                    <div class="typing-line-1">Discover your next favorite book from our curated</div>
+                    <div class="typing-line-2">collection.</div>
+                </h4>
+            </div>
+        </div>
+        </div>
+        <div class="right-panel">
+            <div class="login-content">
+                <h1 id="form-title">Login to your Account</h1>
+                <h4 class="subtitle">Enter your credentials to access your account.</h4>
+            <form onsubmit="return validateLogin()">
+                    <div class="form-group">
+                        <label for="email" style="font-weight:bold;">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password" style="font-weight:bold;">Password</label>
+                        <div class="password-container">
+                            <input type="password" id="password" name="password" placeholder="•••••••••" required>
+                            <button type="button" class="password-toggle" id="passwordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="remember" name="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                        <div class="forgot-password">
+                            <a href="forgot-password.html">Forgot your password?</a>
+                        </div>
+                    </div>
+                    <button type="submit" class="login-btn">Login</button>
+                </form>
+                <div class="signup-link">
+                    <p>New to BooKING? <a href="UserRegis.html">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+<script>
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${type === 'success' ? '#4CAF50' : '#ff4444'};
+        color: white;
+        padding: 16px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 1000;
+        animation: slideInRight 0.3s ease;
+        font-family: inherit;
+        max-width: 300px;
+    `;
+    toast.innerHTML = `
+        <div style="display: flex; align-items: center; margin-bottom: ${type === 'no-account' ? '8px' : '0'};">
+            <span class="material-symbols-outlined" style="margin-right: 8px;">
+                ${type === 'success' ? 'check_circle' : 
+                  type === 'no-account' ? 'person_add' : 'error'}
+            </span>
+            <span style="flex: 1;">${message}</span>
+        </div>
+        ${type === 'no-account' ? `
+            <button id="signupBtn" style="
+                background: white;
+                color:rgba(80, 201, 206, 0.9);
+                border: none;
+                padding: 8px 16px;
+                border-radius: 4px;
+                cursor: pointer;
+                font-weight: 600;
+                width: 100%;
+                margin-top: 8px;
+                transition: background-color 0.2s;
+            ">Sign Up Now</button>
+        ` : ''}
+    `;
+    document.body.appendChild(toast);
+    
+    
+    if (type === 'no-account') {
+        document.getElementById('signupBtn').addEventListener('click', function() {
+            window.location.href = 'UserRegis.html';
+        });
+    }
+    
+    // Auto-remove toast
+    setTimeout(() => {
+        toast.style.animation = 'slideOutRight 0.3s ease';
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.remove();
+            }
+        }, 300);
+    }, type === 'no-account' ? 5000 : 3000);
+}
+
+function validateLogin() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    const userData = localStorage.getItem('user_' + email);
+    
+    if (userData) {
+        const user = JSON.parse(userData);
+        if (user.password === password) {
+         
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        sessionStorage.setItem('currentUser', JSON.stringify(user));
+        localStorage.removeItem('guest_bookingCart');
+        localStorage.removeItem('guest_bookingWishlist');
+            
+            showToast('Login successful! Redirecting...', 'success');
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 1500);
+        } else {
+            showToast('Invalid password! Please try again.', 'error');
+        }
+    } else {
+        showToast('No account found with this email!', 'no-account');
+    }
+    
+    return false;
+}
+
+
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideOutRight {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+    
+if (!window.UnicornStudioLoaded) {
+    window.UnicornStudioLoaded = true;
+    (function(){
+        if(!window.UnicornStudio){
+            window.UnicornStudio = {isInitialized:false};
+            const i = document.createElement("script");
+            i.src = "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.33/dist/unicornStudio.umd.js";
+            i.onload = function(){
+                if(!window.UnicornStudio.isInitialized){
+                    UnicornStudio.init();
+                    window.UnicornStudio.isInitialized = true;
+                }
+            };
+            (document.head || document.body).appendChild(i);
+        }
+    })();
+}
+
+function hideUnicornBranding() {
+    const elements = document.querySelectorAll('[class*="unicorn"], [class*="studio"], [class*="us-"]');
+    elements.forEach(el => {
+        if (el.textContent.includes('Unicorn') || el.textContent.includes('Studio') || el.textContent.includes('Made with')) {
+            el.style.display = 'none';
+        }
+    });
+    
+    const iframes = document.querySelectorAll('iframe');
+    iframes.forEach(iframe => {
+        try {
+            iframe.style.display = 'none';
+        } catch (e) {}
+    });
+}
+
+const brandingInterval = setInterval(hideUnicornBranding, 100);
+
+
+
+if (!sessionStorage.getItem('preloaderShown')) {
+    // First visit - show preloader for 5 seconds
+    setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        preloader.classList.add('fade-out');
+        clearInterval(brandingInterval);
+        
+        setTimeout(() => {
+            document.querySelector('.main-content').classList.add('show');
+            document.querySelector('.container').classList.add('fade-in-active');
+            // Force restart typing animations after preloader
+            restartTypingAnimations();
+        }, 1000);
+    }, 5000);
+    
+    sessionStorage.setItem('preloaderShown', 'true');
+} else {
+
+    document.getElementById('preloader').style.display = 'none';
+    document.querySelector('.main-content').classList.add('show');
+    document.querySelector('.container').classList.add('fade-in-active');
+    clearInterval(brandingInterval);
+
+    setTimeout(() => {
+        restartTypingAnimations();
+    }, 100);
+}
+
+
+function restartTypingAnimations() {
+    const typingContainer = document.querySelector('.typing-container');
+    const welcomeText = document.querySelector('.welcome-text');
+    
+
+    if (typingContainer && welcomeText) {
+        const clone = typingContainer.cloneNode(true);
+        typingContainer.parentNode.replaceChild(clone, typingContainer);
+        
+  
+        void clone.offsetWidth;
+        
+     
+        setTimeout(() => {
+            clone.classList.add('animate-typing');
+            document.querySelector('.right-panel').style.opacity = '0';
+        }, 50);
+    }
+}
+
+window.addEventListener('load', hideUnicornBranding);
+document.addEventListener('DOMContentLoaded', hideUnicornBranding);
+
+document.addEventListener('DOMContentLoaded', function() {
+    const passwordToggle = document.getElementById('passwordToggle');
+    const passwordInput = document.getElementById('password');
+    
+    if (passwordToggle && passwordInput) {
+        passwordToggle.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+         
+            const icon = this.querySelector('i');
+            if (type === 'text') {
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+    }
+});
+
+</script>
+<script>
+// Update cart count on welcome page
+function updateCartCountOnWelcome() {
+    function getUserScopedKey(key) {
+        try {
+            const user = JSON.parse(localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser') || '{}');
+            return user.email ? `${user.email}_${key}` : `guest_${key}`;
+        } catch (error) {
+            return `guest_${key}`;
+        }
+    }
+    
+    const cart = JSON.parse(localStorage.getItem(getUserScopedKey('bookingCart')) || '[]');
+    const count = cart.reduce((total, item) => total + item.quantity, 0);
+    
+    const cartCountElements = document.querySelectorAll('.cart-count');
+    cartCountElements.forEach(element => {
+        element.textContent = count;
+    });
+}
+
+document.addEventListener('DOMContentLoaded', updateCartCountOnWelcome);
+window.addEventListener('storage', updateCartCountOnWelcome);
+</script>
+</body>
+</html>

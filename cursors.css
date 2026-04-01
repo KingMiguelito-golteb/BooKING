@@ -1,0 +1,19 @@
+/* cursors.css - Using the small cursors */
+* {
+    cursor: url('Assets/cursor.cur') 16 16, auto;
+}
+
+a, button, .btn, .nav-item, .icon-btn,
+.nav-links a, .logo, .search-box,
+input[type="submit"], input[type="button"],
+.bi, .material-symbols-outlined,
+[onclick], [role="button"], [href] {
+    cursor: url('Assets/cursorpointer.cur') 16 16, pointer !important;
+}
+
+/* Text inputs */
+input[type="text"], input[type="email"], 
+input[type="password"], textarea, select,
+.search-input {
+    cursor: url('Assets/cursor.cur') 16 16, text;
+}
