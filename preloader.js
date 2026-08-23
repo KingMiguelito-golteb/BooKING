@@ -70,13 +70,13 @@
 
         const inner = document.createElement('div');
         inner.className = 'preloader-pixel-inner';
-        // Slight color variation per pixel for visual texture
-        const hueShift = Math.round(((r * cols + c) * 7) % 20 - 10);
-        const lightness = 11 + hueShift; // around #1a1a2e range
+        // Slight color variation around brand forest green #2E382E (hsl(120, 10%, 20%))
+        const lightShift = Math.round(((r * cols + c) * 7) % 10 - 5);
+        const lightness = 20 + lightShift;
         inner.style.cssText = `
           position: absolute;
           inset: 0;
-          background: hsl(240, 25%, ${lightness}%);
+          background: hsl(120, 10%, ${lightness}%);
         `;
         pixel.appendChild(inner);
         grid.appendChild(pixel);
