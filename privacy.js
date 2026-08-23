@@ -12,7 +12,14 @@ class PrivacyPage {
 
     updateCartCount() {
         try {
-            const cart = JSON.parse(localStorage.getItem('bookingCart') || '[]');
+            let scopedKey = 'bookingCart';
+            try {
+                const user = JSON.parse(localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser') || '{}');
+                scopedKey = user.email ? `${user.email}_bookingCart` : `guest_bookingCart`;
+            } catch (e) {
+                scopedKey = 'guest_bookingCart';
+            }
+            const cart = JSON.parse(localStorage.getItem(scopedKey) || '[]');
             const count = cart.reduce((total, item) => total + (item.quantity || 1), 0);
             
             const cartCountElements = document.querySelectorAll('.cart-count');

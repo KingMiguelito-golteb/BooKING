@@ -77,7 +77,7 @@ function toggleItemSelection(itemId, isChecked) {
         selectedItems = selectedItems.filter(id => id !== itemId);
     }
     
-    localStorage.setItem('selectedCartItems', JSON.stringify(selectedItems));
+    localStorage.setItem(getUserScopedKey('selectedCartItems'), JSON.stringify(selectedItems));
     
     const cartItemElement = document.querySelector(`.cart-item .item-checkbox[data-item-id="${itemId}"]`)?.closest('.cart-item');
     if (cartItemElement) {
@@ -103,7 +103,7 @@ function toggleSelectAll(isChecked) {
         selectedItems = [];
     }
     
-    localStorage.setItem('selectedCartItems', JSON.stringify(selectedItems));
+    localStorage.setItem(getUserScopedKey('selectedCartItems'), JSON.stringify(selectedItems));
     renderCartItems();
     updateTotals();
     updateCheckoutButton();

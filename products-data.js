@@ -277,22 +277,6 @@ const allProducts = {
         type: "thriller"
     },
     18: {
-        id: 18,
-        title: "Where the Crawdads Sing",
-        author: "Delia Owens",
-        price: 170.50,
-        description: "For years, rumors of the 'Marsh Girl' have haunted Barkley Cove, a quiet town on the North Carolina coast. So in late 1969, when handsome Chase Andrews is found dead, the locals immediately suspect Kya Clark.",
-        image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDbqrv7eBhktganvEaNRc9dz6EztYcJMy25M7dvYqzC4kmqBopAEM-iWnOEtpwaWGhC10wOtlUhYu_OpMJgMLK4Am1dKd1hmPOBfv24OH7FxjKX-wQTwfwJpyWZTSnR2iMuwZn0QdDT8EdeXQWzQ26x82t9a0R1_53a_DUDeph1ZMZHRqsQDKNIkOIcaO-SP4nqncv9tFy6sniBSa256E8eXrogs_PcdqQ3tVP6oNNObQZ7bSckCM_wKUPnXSiQVgmD0m9VHP6LOL3m",
-        genre: "Mystery",
-        publisher: "G.P. Putnam's Sons",
-        publicationDate: "August 14, 2018",
-        language: "English",
-        pages: 384,
-        rating: 4.8,
-        reviews: 125678,
-        type: "mystery"   
-    },
-18: {
     id: 18,
     title: "The Love Hypothesis",
     author: "Ali Hazelwood",

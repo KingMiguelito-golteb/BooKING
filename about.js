@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', function() {
         {
             name: "Zairhyll Cantilang",
             role: "Logo Designer", 
-            image: "Assets/mungot.jpg",
+            image: "Assets/golo.png",
             bio: "Zairhyll is the creative visionary behind our brand identity. As our Logo Designer, he masterfully combines artistic talent with strategic thinking to create memorable visual identities that truly resonate with our audience. His designs capture the essence of storytelling and the magic of books that define our brand."
         }
     ];
