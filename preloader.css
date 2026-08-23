@@ -1,113 +1,113 @@
-/* Preloader Styles */
+/* ===== Pixel Dissolve Preloader ===== */
 #preloader {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #000;
     z-index: 9999;
-    transition: opacity 1s ease;
+    overflow: hidden;
 }
 
-#preloader.fade-out {
-    opacity: 0;
-    pointer-events: none;
-}
-
-[data-us-project] {
-    width: 800px;
-    height: 500px;
-    max-width: 90%;
-}
-
-/* Hide the "Made with unicorn studio" text */
-[data-us-project]::after {
-    display: none !important;
-}
-
-/* Preloader welcome message */
-#preloader-message {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    transition: opacity 1s ease-in;
-    text-align: center;
+/* Loading screen (first content) */
+.preloader-screen {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    padding: 20px;
-    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #1a1a2e;
 }
 
-#preloader-message.show {
-    opacity: 1;
-}
-
-#preloader-message h1 {
-    font-size: clamp(2rem, 8vw, 4rem); /* Responsive font size */
-    background: linear-gradient(90deg, #FFD700, #FF3B3B, #FF8C00);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 15px;
+.preloader-logo {
+    font-size: 3.5rem;
     font-weight: 800;
-    text-align: center;
-    width: 100%;
-    line-height: 1.2;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
+    color: #50C9CE;
+    letter-spacing: 4px;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 40px rgba(80, 201, 206, 0.3);
+    animation: preloaderPulse 2s ease-in-out infinite;
 }
 
-#preloader-message p {
-    font-size: clamp(1rem, 4vw, 1.5rem); /* Responsive font size */
-    color: #ccc;
-    text-align: center;
-    width: 100%;
-    line-height: 1.4;
+.preloader-tagline {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
 }
 
-/* Additional CSS to hide Unicorn Studio branding */
-.us-powered-by, 
-[class*="unicorn"], 
-[class*="studio"] {
-    display: none !important;
+/* Loading bar */
+.preloader-bar-track {
+    width: 200px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
 }
 
-/* Main content starts hidden */
-.main-content {
-    opacity: 0;
-    transition: opacity 1s ease-in;
+.preloader-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #50C9CE, #38b2ac);
+    border-radius: 2px;
+    animation: preloaderFill 2.2s ease-in-out forwards;
 }
 
-.main-content.show {
-    opacity: 1;
+@keyframes preloaderPulse {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.02); }
 }
 
-/* Mobile-specific adjustments */
-@media (max-width: 480px) {
-    #preloader-message h1 {
-        font-size: 2.5rem;
-        line-height: 1.1;
-    }
-    
-    #preloader-message p {
-        font-size: 1.1rem;
-    }
+@keyframes preloaderFill {
+    0% { width: 0%; }
+    30% { width: 40%; }
+    60% { width: 70%; }
+    90% { width: 90%; }
+    100% { width: 100%; }
 }
 
-@media (max-width: 360px) {
-    #preloader-message h1 {
-        font-size: 2rem;
-    }
-    
-    #preloader-message p {
-        font-size: 1rem;
-    }
+/* Pixel grid overlay — sits on top during dissolve */
+.preloader-pixel-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.preloader-pixel {
+    position: absolute;
+    overflow: hidden;
+    contain: paint;
+}
+
+.preloader-pixel-inner {
+    position: absolute;
+}
+
+/* Floating particles background for the loading screen */
+.preloader-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.preloader-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(80, 201, 206, 0.15);
+    border-radius: 50%;
+    animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
 }

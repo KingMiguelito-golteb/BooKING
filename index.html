@@ -16,10 +16,12 @@
 </head>
 <body>
     <div id="preloader">
-        <div data-us-project="Gx5ayOvlyRBC9F6s9YBr"></div>
-        <div id="preloader-message">
-            <h1>Welcome to BooKING</h1>
-            <p>Discover your next favorite book</p>
+        <div class="preloader-screen">
+            <div class="preloader-logo">BooKING</div>
+            <div class="preloader-tagline">Discover your next favorite book</div>
+            <div class="preloader-bar-track">
+                <div class="preloader-bar-fill"></div>
+            </div>
         </div>
     </div>
 
@@ -190,96 +192,23 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
-    
-if (!window.UnicornStudioLoaded) {
-    window.UnicornStudioLoaded = true;
-    (function(){
-        if(!window.UnicornStudio){
-            window.UnicornStudio = {isInitialized:false};
-            const i = document.createElement("script");
-            i.src = "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.33/dist/unicornStudio.umd.js";
-            i.onload = function(){
-                if(!window.UnicornStudio.isInitialized){
-                    UnicornStudio.init();
-                    window.UnicornStudio.isInitialized = true;
-                }
-            };
-            (document.head || document.body).appendChild(i);
-        }
-    })();
-}
 
-function hideUnicornBranding() {
-    const elements = document.querySelectorAll('[class*="unicorn"], [class*="studio"], [class*="us-"]');
-    elements.forEach(el => {
-        if (el.textContent.includes('Unicorn') || el.textContent.includes('Studio') || el.textContent.includes('Made with')) {
-            el.style.display = 'none';
-        }
-    });
-    
-    const iframes = document.querySelectorAll('iframe');
-    iframes.forEach(iframe => {
-        try {
-            iframe.style.display = 'none';
-        } catch (e) {}
-    });
-}
-
-const brandingInterval = setInterval(hideUnicornBranding, 100);
-
-
-
-if (!sessionStorage.getItem('preloaderShown')) {
-    // First visit - show preloader for 5 seconds
-    setTimeout(() => {
-        const preloader = document.getElementById('preloader');
-        preloader.classList.add('fade-out');
-        clearInterval(brandingInterval);
-        
-        setTimeout(() => {
-            document.querySelector('.main-content').classList.add('show');
-            document.querySelector('.container').classList.add('fade-in-active');
-            // Force restart typing animations after preloader
-            restartTypingAnimations();
-        }, 1000);
-    }, 5000);
-    
-    sessionStorage.setItem('preloaderShown', 'true');
-} else {
-
-    document.getElementById('preloader').style.display = 'none';
-    document.querySelector('.main-content').classList.add('show');
-    document.querySelector('.container').classList.add('fade-in-active');
-    clearInterval(brandingInterval);
-
-    setTimeout(() => {
-        restartTypingAnimations();
-    }, 100);
-}
-
-
+// restartTypingAnimations is called by preloader.js after the dissolve finishes
 function restartTypingAnimations() {
     const typingContainer = document.querySelector('.typing-container');
     const welcomeText = document.querySelector('.welcome-text');
     
-
     if (typingContainer && welcomeText) {
         const clone = typingContainer.cloneNode(true);
         typingContainer.parentNode.replaceChild(clone, typingContainer);
-        
-  
         void clone.offsetWidth;
-        
-     
         setTimeout(() => {
             clone.classList.add('animate-typing');
-            document.querySelector('.right-panel').style.opacity = '0';
+            const rightPanel = document.querySelector('.right-panel');
+            if (rightPanel) rightPanel.style.opacity = '0';
         }, 50);
     }
 }
-
-window.addEventListener('load', hideUnicornBranding);
-document.addEventListener('DOMContentLoaded', hideUnicornBranding);
 
 document.addEventListener('DOMContentLoaded', function() {
     const passwordToggle = document.getElementById('passwordToggle');
@@ -327,5 +256,6 @@ function updateCartCountOnWelcome() {
 document.addEventListener('DOMContentLoaded', updateCartCountOnWelcome);
 window.addEventListener('storage', updateCartCountOnWelcome);
 </script>
+<script src="preloader.js"></script>
 </body>
 </html>
