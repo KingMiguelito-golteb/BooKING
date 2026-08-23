@@ -368,7 +368,7 @@ function processPayment() {
             lastFour: cleanCardNumber.slice(-4),
             nameOnCard: nameOnCard
         },
-        shippingInfo: JSON.parse(localStorage.getItem('bookingShippingInfo') || '{}')
+        shippingInfo: JSON.parse(localStorage.getItem(getUserScopedKey('bookingShippingInfo')) || '{}')
     };
 
     // Save order data

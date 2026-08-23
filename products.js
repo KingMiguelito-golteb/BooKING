@@ -7,8 +7,6 @@ function getUserScopedKey(key) {
     }
 }
 
-console.log('Current user:', getCurrentUser());
-
 function debugCheck() {
     console.log('=== DEBUG CHECK ===');
     console.log('allProducts exists:', typeof allProducts !== 'undefined');
